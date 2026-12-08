@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toms Kochschule</title>
+<meta name="description" content="Kochen von Grund auf: zwölf Kapitel mit Lesen, Videos, Kochen und Testen – als App für den Home-Bildschirm.">
+<meta name="robots" content="noindex">
+<meta name="app-version" content="ee40aeab04">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kochschule">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ss3-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=ee40aeab04">
+</head>
+<body>
+<nav class="side" aria-label="Hauptmenü"></nav>
+<div class="main"><header class="nbar" id="nbar"></header><main id="app"><p style="padding:48px 16px;text-align:center">Die Kochschule lädt …</p></main></div>
+<div class="tmbar" id="tmbar" aria-live="polite"></div>
+<nav class="tabbar" aria-label="Hauptmenü"></nav>
+<noscript><p style="padding:16px">Die Kochschule braucht JavaScript.</p></noscript>
+<section class="lock" id="lock" hidden><div class="lock-c"><img src="icons/icon-192.png" alt="" width="88" height="88"><h1>Toms Kochschule</h1><p>Die Kochschule ist privat. Gib das Passwort ein – auf jedem Gerät nur einmal.</p>
+<form id="lockf"><label for="lockpw" class="vh">Passwort</label><input id="lockpw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passwort" required><button class="btn pri" type="submit">Öffnen</button></form><p class="lock-e" id="locke" role="alert" hidden></p></div></section>
+<div class="upd" id="upd" hidden><button type="button" id="updb">Neue Version da – tippen zum Laden</button></div>
+<script>
+(function(){var V='ee40aeab04';
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(function(){});
+var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})},u64=function(u){var s='';u.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)};
+function run(code){var app=document.getElementById('app');app.innerHTML='';var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);setTimeout(chk,4000)}
+async function open(enc,raw){var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.iv)},key,b64(enc.ct));return new TextDecoder().decode(pt)}
+async function derive(enc,pw){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(enc.salt),iterations:enc.it,hash:'SHA-256'},base,256))}
+async function chk(){try{var t=await (await fetch('./?chk='+Date.now(),{cache:'no-store'})).text();var m=t.match(/name="app-version" content="([a-f0-9]+)"/);if(m&&m[1]!==V)document.getElementById('upd').hidden=false}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});
+document.getElementById('updb').addEventListener('click',function(){location.reload()});
+(async function(){var enc;try{enc=await (await fetch('app.enc?v='+V)).json()}catch(e){document.getElementById('app').innerHTML='<p style="padding:48px 16px;text-align:center">Die Kochschule konnte nicht geladen werden. Bitte mit Internet erneut öffnen.</p>';return}
+  var saved=null;try{saved=localStorage.getItem('ks-k')}catch(e){}
+  if(saved){try{run(await open(enc,b64(saved)));return}catch(e){try{localStorage.removeItem('ks-k')}catch(x){}}}
+  var L=document.getElementById('lock'),f=document.getElementById('lockf'),i=document.getElementById('lockpw'),er=document.getElementById('locke');
+  document.getElementById('app').innerHTML='';L.hidden=false;document.body.classList.add('locked');
+  f.addEventListener('submit',async function(e){e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Prüfe …';er.hidden=true;
+    try{var raw=await derive(enc,i.value);var code=await open(enc,raw);try{localStorage.setItem('ks-k',u64(raw))}catch(x){}L.remove();document.body.classList.remove('locked');run(code)}
+    catch(err){er.textContent='Das Passwort stimmt nicht. Achte auf Groß- und Kleinschreibung und die Bindestriche.';er.hidden=false;btn.disabled=false;btn.textContent='Öffnen';i.select()}})})()})();
+</script>
+</body>
+</html>

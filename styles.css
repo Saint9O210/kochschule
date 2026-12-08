@@ -698,3 +698,28 @@ a.nb-back{text-decoration:none}
 .rcard.mission .eyebrow{color:#2f7fc1}
 body.cg{--hero:light-dark(#1f4f7a,#183a59)}
 body.cg .merk{background:var(--hero)}
+
+/* ---------- Schlafkurs und Tagesgerüst ---------- */
+body.cs{--hero:light-dark(#2e3577,#232858)}
+body.cs .merk{background:var(--hero)}
+body.cs .rcard.mission .eyebrow{color:light-dark(#4f5fd0,#9aa6ff)}
+.co-bar.x{max-width:420px}
+.tg-card .ch-h h2{margin:0}
+.tg-n{font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.tg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.tg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 2px;border-radius:14px;border:1.5px solid var(--line);background:var(--card,var(--paper));color:var(--ink);font:600 .76rem/1.15 'Source Sans 3',sans-serif;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.tg button svg{width:24px;height:24px}
+.tg button[aria-pressed=true]{background:#4f5fd0;border-color:#4f5fd0;color:#fff}
+.tg button:focus-visible{outline:3px solid #9aa6ff;outline-offset:2px}
+.tg-d{margin:8px 0}.tg-d summary{cursor:pointer;font-weight:600;color:var(--mut);padding:6px 0}.tg-d ul{margin:6px 0 4px;padding-left:18px}.tg-d li{margin:4px 0}
+.tw{width:100%;border-collapse:collapse;margin-top:12px;font-size:.82rem}
+.tw th,.tw td{border:0;padding:3px 0;background:none;line-height:1.2}
+.tw th{font-weight:600;color:var(--mut);text-align:left;padding-right:6px;white-space:nowrap}
+.tw thead th{text-align:center;padding:0}.tw thead th.tw-t{color:var(--ink)}
+.tw td{text-align:center;padding:0}
+.tw td i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);vertical-align:middle}
+.tw td i.on{background:#4f5fd0;border-color:#4f5fd0}
+.tw-s{margin:6px 0 0}
+.twl li{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:center;padding:12px 14px}
+.twb{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.twb i{display:block;height:100%;background:#4f5fd0;border-radius:4px}
+@media (max-width:360px){.tg button span{font-size:.7rem}}

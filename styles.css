@@ -726,3 +726,4 @@ body.cs .rcard.mission .eyebrow{color:light-dark(#4f5fd0,#9aa6ff)}
 
 .cutp p b.ok{background:var(--g2)}
 .cut-res .cutf{border-color:var(--g2);border-width:2px}
+.cut-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}

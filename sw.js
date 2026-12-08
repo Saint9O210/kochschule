@@ -1,5 +1,5 @@
-const V='ks-8c4c3daaac';
-const CORE=['./','index.html','styles.css?v=8c4c3daaac','app.enc?v=8c4c3daaac','manifest.webmanifest','fonts/fraunces.woff2','fonts/ss3-400.woff2','fonts/ss3-600.woff2','fonts/ss3-700.woff2','icons/icon-192.png','icons/apple-touch-icon.png'];
+const V='ks-ee966d401b';
+const CORE=['./','index.html','styles.css?v=ee966d401b','app.enc?v=ee966d401b','manifest.webmanifest','fonts/fraunces.woff2','fonts/ss3-400.woff2','fonts/ss3-600.woff2','fonts/ss3-700.woff2','icons/icon-192.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||u.searchParams.has('chk'))return;

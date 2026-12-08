@@ -706,6 +706,17 @@ body.cs .rcard.mission .eyebrow{color:light-dark(#4f5fd0,#9aa6ff)}
 body.cc{--hero:light-dark(#1f5c4f,#17463c)}
 body.cc .merk{background:var(--hero)}
 body.cc .rcard.mission .eyebrow{color:light-dark(#2f8f7a,#7fd6c1)}
+body.cv{--hero:light-dark(#6b2c3a,#4f2029)}
+body.cv .merk{background:var(--hero)}
+body.cv .rcard.mission .eyebrow{color:light-dark(#b5527a,#f0a3c3)}
+body.ca{--hero:light-dark(#5a3e1b,#43301a)}
+body.ca .merk{background:var(--hero)}
+body.ca .rcard.mission .eyebrow{color:light-dark(#a8650a,#f0c27a)}
+.look{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.look li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.look a{font-weight:700}
+.look .by{display:block;font-size:.8rem;color:var(--mut);margin-top:2px}
+.look p{margin:6px 0 0}
 .co-bar.x{max-width:420px}
 .tg-card .ch-h h2{margin:0}
 .tg-n{font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}

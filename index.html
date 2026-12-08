@@ -3,50 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Toms Kochschule</title>
-<meta name="description" content="Kochen von Grund auf: zwölf Kapitel mit Lesen, Videos, Kochen und Testen – als App für den Home-Bildschirm.">
+<title>Level Up</title>
+<meta name="description" content="Kurse zum Selbstlernen: Kochen, Gespräche führen und mehr – als App für den Home-Bildschirm.">
 <meta name="robots" content="noindex">
-<meta name="app-version" content="ee966d401b">
+<meta name="app-version" content="c386183952">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Kochschule">
+<meta name="apple-mobile-web-app-title" content="Level Up">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ss3-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=ee966d401b">
+<link rel="stylesheet" href="styles.css?v=c386183952">
 </head>
 <body>
 <nav class="side" aria-label="Hauptmenü"></nav>
-<div class="main"><header class="nbar" id="nbar"></header><main id="app"><p style="padding:48px 16px;text-align:center">Die Kochschule lädt …</p></main></div>
+<div class="main"><header class="nbar" id="nbar"></header><main id="app"><p style="padding:48px 16px;text-align:center">Level Up lädt …</p></main></div>
 <div class="tmbar" id="tmbar" aria-live="polite"></div>
 <nav class="tabbar" aria-label="Hauptmenü"></nav>
-<noscript><p style="padding:16px">Die Kochschule braucht JavaScript.</p></noscript>
-<section class="lock" id="lock" hidden><div class="lock-c"><img src="icons/icon-192.png" alt="" width="88" height="88"><h1>Toms Kochschule</h1><p>Die Kochschule ist privat. Gib das Passwort ein – auf jedem Gerät nur einmal.</p>
-<form id="lockf"><label for="lockpw" class="vh">Passwort</label><input id="lockpw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passwort" required><button class="btn pri" type="submit">Öffnen</button></form><p class="lock-e" id="locke" role="alert" hidden></p></div></section>
+<noscript><p style="padding:16px">Level Up braucht JavaScript.</p></noscript>
+<section class="lock" id="lock" hidden><div class="lock-c"><img src="icons/icon-192.png" alt="" width="88" height="88"><h1>Level Up</h1><p id="lockt">Level Up ist privat. Gib das Passwort ein – auf jedem Gerät nur einmal.</p>
+<button class="btn pri lock-fid" id="lockfid" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16M8.5 9v1.5M15.5 9v1.5M12 9v4.5h-1M9 16.2c1.8 1.3 4.2 1.3 6 0"/></svg>Mit Face ID entsperren</button>
+<form id="lockf"><label for="lockpw" class="vh">Passwort</label><input id="lockpw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passwort" required><button class="btn pri" type="submit">Öffnen</button></form>
+<button type="button" class="lock-alt" id="lockalt" hidden>Passwort verwenden</button><p class="lock-e" id="locke" role="alert" hidden></p></div></section>
 <div class="upd" id="upd" hidden><button type="button" id="updb">Neue Version da – tippen zum Laden</button></div>
 <script>
-(function(){var V='ee966d401b';
+(function(){var V='c386183952';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(function(){});
 var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})},u64=function(u){var s='';u.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)};
-function run(code){var app=document.getElementById('app');app.innerHTML='';var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);setTimeout(chk,4000)}
+var $=function(i){return document.getElementById(i)},get=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+var L=$('lock'),f=$('lockf'),pw=$('lockpw'),er=$('locke'),fb=$('lockfid'),alt=$('lockalt'),lt=$('lockt'),enc=null,code=null,ran=false,hid=0,ac=null;
+var fidOn=function(){return !!(get('ks-fid')&&window.PublicKeyCredential&&navigator.credentials)};
+function run(c){if(ran)return;ran=true;var app=$('app');app.innerHTML='';var s=document.createElement('script');s.textContent=c;document.body.appendChild(s);setTimeout(chk,4000)}
 async function open(enc,raw){var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.iv)},key,b64(enc.ct));return new TextDecoder().decode(pt)}
 async function derive(enc,pw){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(enc.salt),iterations:enc.it,hash:'SHA-256'},base,256))}
-async function chk(){try{var t=await (await fetch('./?chk='+Date.now(),{cache:'no-store'})).text();var m=t.match(/name="app-version" content="([a-f0-9]+)"/);if(m&&m[1]!==V)document.getElementById('upd').hidden=false}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});
-document.getElementById('updb').addEventListener('click',function(){location.reload()});
-(async function(){var enc;try{enc=await (await fetch('app.enc?v='+V)).json()}catch(e){document.getElementById('app').innerHTML='<p style="padding:48px 16px;text-align:center">Die Kochschule konnte nicht geladen werden. Bitte mit Internet erneut öffnen.</p>';return}
-  var saved=null;try{saved=localStorage.getItem('ks-k')}catch(e){}
-  if(saved){try{run(await open(enc,b64(saved)));return}catch(e){try{localStorage.removeItem('ks-k')}catch(x){}}}
-  var L=document.getElementById('lock'),f=document.getElementById('lockf'),i=document.getElementById('lockpw'),er=document.getElementById('locke');
-  document.getElementById('app').innerHTML='';L.hidden=false;document.body.classList.add('locked');
-  f.addEventListener('submit',async function(e){e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Prüfe …';er.hidden=true;
-    try{var raw=await derive(enc,i.value);var code=await open(enc,raw);try{localStorage.setItem('ks-k',u64(raw))}catch(x){}L.remove();document.body.classList.remove('locked');run(code)}
-    catch(err){er.textContent='Das Passwort stimmt nicht. Achte auf Groß- und Kleinschreibung und die Bindestriche.';er.hidden=false;btn.disabled=false;btn.textContent='Öffnen';i.select()}})})()})();
+async function chk(){try{var t=await (await fetch('./?chk='+Date.now(),{cache:'no-store'})).text();var m=t.match(/name="app-version" content="([a-f0-9]+)"/);if(m&&m[1]!==V)$('upd').hidden=false}catch(e){}}
+function inert(on){Array.prototype.forEach.call(document.body.children,function(el){if(el!==L&&el.id!=='upd'&&el.tagName!=='SCRIPT')el.inert=on})}
+function showLock(fm){L.hidden=false;document.body.classList.add('locked');inert(true);er.hidden=true;fb.hidden=!fm;alt.hidden=!fm;f.hidden=fm;f.before(fb);fb.classList.add('pri');fb.classList.remove('ghost-w');
+  lt.textContent=fm?'Entsperre die App mit Face ID.':'Level Up ist privat. Gib das Passwort ein – auf jedem Gerät nur einmal.';if(fm)fid(true)}
+function unlock(){if(ac){var a=ac;ac=null;try{a.abort()}catch(e){}}L.hidden=true;document.body.classList.remove('locked');inert(false);pw.value='';if(code)run(code)}
+async function fid(auto){if(ac)ac.abort();var my=ac=new AbortController();er.hidden=true;
+  try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:b64(get('ks-fid')),transports:['internal']}],userVerification:'required',timeout:60000},signal:my.signal});if(ac===my)unlock()}
+  catch(e){if(ac!==my||e.name==='AbortError')return;ac=null;if(!auto){er.textContent='Face ID hat nicht geklappt. Tipp noch einmal oder nimm das Passwort.';er.hidden=false}}}
+window.LU={lock:function(){if(fidOn()&&ran)showLock(true)}};
+fb.addEventListener('click',function(){fid(false)});
+alt.addEventListener('click',function(){if(ac){var a=ac;ac=null;a.abort()}alt.hidden=true;f.hidden=false;f.after(fb);fb.classList.remove('pri');fb.classList.add('ghost-w');lt.textContent='Gib das Passwort ein.';pw.focus()});
+f.addEventListener('submit',async function(e){e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Prüfe …';er.hidden=true;
+  try{var raw=await derive(enc,pw.value);var c=await open(enc,raw);try{localStorage.setItem('ks-k',u64(raw))}catch(x){}code=c;btn.disabled=false;btn.textContent='Öffnen';unlock()}
+  catch(err){er.textContent='Das Passwort stimmt nicht. Achte auf Groß- und Kleinschreibung und die Bindestriche.';er.hidden=false;btn.disabled=false;btn.textContent='Öffnen';pw.select()}});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hid=Date.now();return}chk();if(ran&&L.hidden&&hid&&Date.now()-hid>60000&&fidOn())showLock(true)});
+$('updb').addEventListener('click',function(){location.reload()});
+(async function(){try{enc=await (await fetch('app.enc?v='+V)).json()}catch(e){$('app').innerHTML='<p style="padding:48px 16px;text-align:center">Level Up konnte nicht geladen werden. Bitte mit Internet erneut öffnen.</p>';return}
+  var saved=get('ks-k');if(saved){try{code=await open(enc,b64(saved))}catch(e){code=null;try{localStorage.removeItem('ks-k')}catch(x){}}}
+  if(code&&fidOn()){showLock(true);run(code);return}
+  if(code){run(code);return}
+  $('app').innerHTML='';showLock(false)})()})();
 </script>
 </body>
 </html>

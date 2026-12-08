@@ -1,16 +1,31 @@
 {
-  "name": "Toms Kochschule",
-  "short_name": "Kochschule",
-  "description": "Kochen von Grund auf: zwölf Kapitel mit Lesen, Videos, Kochen und Testen.",
+  "name": "Level Up",
+  "short_name": "Level Up",
+  "description": "Kurse zum Selbstlernen: Kochen, Gespräche führen und mehr – Schritt für Schritt, nach der Forschung.",
   "lang": "de",
   "start_url": "./#start",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#1d5a3a",
+  "theme_color": "#1b2a4a",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

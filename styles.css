@@ -779,3 +779,7 @@ body.ca .rcard.mission .eyebrow{color:light-dark(#a8650a,#f0c27a)}
 .rv-m{padding:10px 12px;border-radius:12px;background:var(--card);margin:6px 0 0}
 .rv-m.ok{background:color-mix(in srgb,var(--g2) 14%,transparent)}
 .rel{margin-top:22px}.rel h2{margin-bottom:8px}
+.bookline{display:grid;grid-template-columns:auto minmax(0,1fr) 18px;gap:10px;align-items:center;width:100%;margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
+.bookline svg{width:18px;height:18px;color:var(--g2)}.bookline svg:last-child{color:var(--mut)}
+.bk ul{margin:4px 0 8px;padding-left:20px}.bk li{margin:3px 0}
+.bk-t{margin:0 0 2px;font-size:1.05rem}

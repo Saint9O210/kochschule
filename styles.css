@@ -663,3 +663,27 @@ body.locked .tabbar,body.locked .side,body.locked .nbar{display:none}
 .cutpromo>svg{width:30px;height:30px;flex:none;color:var(--tom)}
 .cutpromo>span:not(.chev){flex:1;display:flex;flex-direction:column;line-height:1.3}.cutpromo>span>span{font-size:.92rem;color:var(--mut)}
 @media (min-width:900px){.cutsec .cutp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));overflow:visible;margin:8px 0 0;padding:0}.cutsec .cut-sw{display:none}}
+
+/* ---------- Übersicht (alle Kurse) ---------- */
+body.hub .tabbar{display:none}
+body.hub{padding-bottom:env(safe-area-inset-bottom)}
+.hub-h{font-size:1.35rem;margin:26px 0 10px}
+.hub-due{margin:12px 0 0;font-size:.95rem}.hub-due a{color:#fff;font-weight:700}
+.courses{display:grid;gap:10px}
+@media (min-width:640px){.courses{grid-template-columns:1fr 1fr}}
+.course{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 14px 14px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer}
+.co-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.co-ic svg{width:26px;height:26px}
+.co-t{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.co-t b{font-size:1.08rem}
+.co-t>span{font-size:.9rem;color:var(--mut)}
+.co-bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.co-bar i{display:block;height:100%;border-radius:3px;background:var(--tom)}
+.co-t .co-m{font-size:.82rem;font-weight:600;color:var(--ink)}
+.co-t .co-st{align-self:flex-start;margin-top:5px;font-size:.75rem;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.course.soon{background:var(--card);box-shadow:none}
+.course.soon .co-t b{color:var(--mut)}
+.co-plan{margin:4px 0 12px;padding-left:22px}.co-plan li{margin:3px 0}
+.side .sb-h{margin:16px 12px 4px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.co-t .co-st.nx{color:#fff;background:#2f7fc1;border-color:#2f7fc1}
+a.nb-back{text-decoration:none}

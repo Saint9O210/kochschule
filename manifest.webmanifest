@@ -3,7 +3,7 @@
   "short_name": "Kochschule",
   "description": "Kochen von Grund auf: zwölf Kapitel mit Lesen, Videos, Kochen und Testen.",
   "lang": "de",
-  "start_url": "./#heute",
+  "start_url": "./#start",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

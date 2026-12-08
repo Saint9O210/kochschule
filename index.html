@@ -6,7 +6,7 @@
 <title>Toms Kochschule</title>
 <meta name="description" content="Kochen von Grund auf: zwölf Kapitel mit Lesen, Videos, Kochen und Testen – als App für den Home-Bildschirm.">
 <meta name="robots" content="noindex">
-<meta name="app-version" content="47ee0de0c7">
+<meta name="app-version" content="8c4c3daaac">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ss3-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=47ee0de0c7">
+<link rel="stylesheet" href="styles.css?v=8c4c3daaac">
 </head>
 <body>
 <nav class="side" aria-label="Hauptmenü"></nav>
@@ -30,7 +30,7 @@
 <form id="lockf"><label for="lockpw" class="vh">Passwort</label><input id="lockpw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passwort" required><button class="btn pri" type="submit">Öffnen</button></form><p class="lock-e" id="locke" role="alert" hidden></p></div></section>
 <div class="upd" id="upd" hidden><button type="button" id="updb">Neue Version da – tippen zum Laden</button></div>
 <script>
-(function(){var V='47ee0de0c7';
+(function(){var V='8c4c3daaac';
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(function(){});
 var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})},u64=function(u){var s='';u.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)};
 function run(code){var app=document.getElementById('app');app.innerHTML='';var s=document.createElement('script');s.textContent=code;document.body.appendChild(s);setTimeout(chk,4000)}

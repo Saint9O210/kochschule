@@ -783,3 +783,10 @@ body.ca .rcard.mission .eyebrow{color:light-dark(#a8650a,#f0c27a)}
 .bookline svg{width:18px;height:18px;color:var(--g2)}.bookline svg:last-child{color:var(--mut)}
 .bk ul{margin:4px 0 8px;padding-left:20px}.bk li{margin:3px 0}
 .bk-t{margin:0 0 2px;font-size:1.05rem}
+.card.pace{border-left:4px solid var(--hero,var(--g2))}
+.chl .when{font-style:normal;font-weight:700;color:var(--ink)}
+.proj{margin:6px 0 10px;padding:8px 12px;border-radius:10px;background:var(--card);font-size:.92rem}
+.habb{display:flex;align-items:center;gap:8px;margin:12px 0 4px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.habb.on{background:#fff;color:var(--hero);border-color:#fff}.habb svg{width:20px;height:20px}
+.habd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 4px;text-align:center;font-size:.72rem;color:rgba(255,255,255,.8);font-weight:600}
+.habd span{display:flex;flex-direction:column;align-items:center;gap:3px}.habd i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6)}.habd .on i{background:#fff;border-color:#fff}

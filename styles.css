@@ -703,10 +703,14 @@ body.cg .merk{background:var(--hero)}
 body.cs{--hero:light-dark(#2e3577,#232858)}
 body.cs .merk{background:var(--hero)}
 body.cs .rcard.mission .eyebrow{color:light-dark(#4f5fd0,#9aa6ff)}
+body.cc{--hero:light-dark(#1f5c4f,#17463c)}
+body.cc .merk{background:var(--hero)}
+body.cc .rcard.mission .eyebrow{color:light-dark(#2f8f7a,#7fd6c1)}
 .co-bar.x{max-width:420px}
 .tg-card .ch-h h2{margin:0}
 .tg-n{font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
 .tg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.tg{container-type:inline-size}.tg button span{font-size:clamp(.6rem,3.2cqi,.76rem)}
 .tg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 2px;border-radius:14px;border:1.5px solid var(--line);background:var(--card,var(--paper));color:var(--ink);font:600 .76rem/1.15 'Source Sans 3',sans-serif;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
 .tg button svg{width:24px;height:24px}
 .tg button[aria-pressed=true]{background:#4f5fd0;border-color:#4f5fd0;color:#fff}
@@ -722,7 +726,7 @@ body.cs .rcard.mission .eyebrow{color:light-dark(#4f5fd0,#9aa6ff)}
 .tw-s{margin:6px 0 0}
 .twl li{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:center;padding:12px 14px}
 .twb{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.twb i{display:block;height:100%;background:#4f5fd0;border-radius:4px}
-@media (max-width:360px){.tg button span{font-size:.7rem}}
+
 
 .cutp p b.ok{background:var(--g2)}
 .cut-res .cutf{border-color:var(--g2);border-width:2px}

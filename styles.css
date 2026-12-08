@@ -723,3 +723,6 @@ body.cs .rcard.mission .eyebrow{color:light-dark(#4f5fd0,#9aa6ff)}
 .twl li{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:center;padding:12px 14px}
 .twb{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.twb i{display:block;height:100%;background:#4f5fd0;border-radius:4px}
 @media (max-width:360px){.tg button span{font-size:.7rem}}
+
+.cutp p b.ok{background:var(--g2)}
+.cut-res .cutf{border-color:var(--g2);border-width:2px}

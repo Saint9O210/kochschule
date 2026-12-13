@@ -825,3 +825,15 @@ body.ca .rcard.mission .eyebrow{color:light-dark(#a8650a,#f0c27a)}
 details.tg-d.card{padding:6px 18px}
 details.tg-d.card summary{color:var(--ink);font-weight:700;font-size:1.08rem;padding:10px 0}
 details.tg-d.card[open]{padding-bottom:14px}
+
+.kl3{display:grid;grid-template-columns:1fr 84px 84px;gap:8px 10px;align-items:center}
+.kl3 span{font-weight:600}
+.kl3 input{margin:0}
+.trend{list-style:none;margin:14px 0 4px;padding:0}
+.trend li{display:grid;grid-template-columns:70px 120px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.tr-t{font-weight:600}
+.spk{color:var(--g2);max-width:100%}
+.tr-v{font-size:.95rem;line-height:1.25}
+.tr-v small{display:block;color:var(--mut);font-size:.8rem}
+.kh3{font:700 1rem "Source Sans 3",sans-serif;margin:16px 0 4px}
+@media (max-width:380px){.trend li{grid-template-columns:62px 96px 1fr}.spk{width:96px}}
